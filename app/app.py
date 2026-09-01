@@ -104,6 +104,10 @@ transaction_number = st.number_input(
 
 if st.button("🔍 Analyze Transaction"):
 
+    # --------------------------------------------------
+    # Select transaction
+    # --------------------------------------------------
+
     transaction = X_test.iloc[[transaction_number]]
 
     # --------------------------------------------------
@@ -128,11 +132,6 @@ if st.button("🔍 Analyze Transaction"):
     # --------------------------------------------------
 
     st.header("Risk Assessment")
-    st.info(
-        f"Transaction #{transaction_number} | "
-        f"Risk Level: {risk_level} | "
-        f"Fraud Probability: {probability * 100:.2f}%"
-    )
 
     col1, col2, col3 = st.columns(3)
 
@@ -223,6 +222,7 @@ if st.button("🔍 Analyze Transaction"):
         "Top model signals for this transaction:"
     )
 
+
     # --------------------------------------------------
     # Top 10 SHAP explanations
     # --------------------------------------------------
@@ -247,6 +247,7 @@ if st.button("🔍 Analyze Transaction"):
         hide_index=True
     )
 
+
     # --------------------------------------------------
     # SHAP contribution chart
     # --------------------------------------------------
@@ -259,6 +260,7 @@ if st.button("🔍 Analyze Transaction"):
 
     st.bar_chart(chart_data)
 
+
     # --------------------------------------------------
     # Transaction features
     # --------------------------------------------------
@@ -267,9 +269,12 @@ if st.button("🔍 Analyze Transaction"):
 
     st.subheader("📊 Model Input Features")
 
+    feature_table = transaction.T.copy()
+
+    feature_table.columns = ["Value"]
+
     st.dataframe(
-        transaction.T.rename(
-            columns={transaction.index[0]: "Value"}
-        ),
-        use_container_width=True
+        feature_table,
+        use_container_width=True,
+        height=600
     )
